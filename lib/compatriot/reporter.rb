@@ -13,7 +13,11 @@ module Compatriot
       file_path = File.expand_path('../report_template.html.haml', __FILE__)
       template = File.read(file_path)
       engine = Haml::Engine.new(template)
-      File.write 'compatriot_report.html',engine.render
+      context = ActionView::Base.new(ActionController::Base.view_paths, {})
+
+      # Render using context
+      rendered = engine.render(context)
+      File.write('compatriot_report.html', rendered)
     end
 
     def format(tests)
